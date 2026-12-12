@@ -77,7 +77,7 @@ export class AppComponent implements OnInit {
       filename: file.name,
       data: file,
     }));
-    await this.myAngularErrorHandler.bugsplat.postFeedback(data.title, {
+    await this.myAngularErrorHandler.bugsplat.postFeedback(data.group, {
       description: data.description,
       attachments,
     });

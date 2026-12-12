@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 export interface FeedbackData {
-  title: string;
+  group: string;
   description: string;
   attachments: File[];
 }
@@ -19,8 +19,8 @@ export interface FeedbackData {
           <h2>Send Feedback</h2>
         </div>
         <div class="dialog-body">
-          <label for="title">Title</label>
-          <input id="title" type="text" [(ngModel)]="title" placeholder="Summarize your feedback" />
+          <label for="group">Group</label>
+          <input id="group" type="text" [(ngModel)]="group" placeholder="e.g. Bug, Friction or UX (Menus)" />
           <label for="description">Description</label>
           <textarea id="description" [(ngModel)]="description" rows="4" placeholder="Tell us more..."></textarea>
           <label>Attachment (optional)</label>
@@ -32,7 +32,7 @@ export interface FeedbackData {
         </div>
         <div class="dialog-footer">
           <button class="btn cancel" (click)="close.emit()">Cancel</button>
-          <button class="btn submit" [disabled]="!title.trim()" (click)="onSubmit()">Submit</button>
+          <button class="btn submit" [disabled]="!group.trim()" (click)="onSubmit()">Submit</button>
         </div>
       </div>
     </div>
@@ -185,7 +185,7 @@ export class FeedbackDialogComponent {
     }
   }
 
-  title = '';
+  group = '';
   description = '';
   attachments = signal<File[]>([]);
 
@@ -198,7 +198,7 @@ export class FeedbackDialogComponent {
 
   onSubmit(): void {
     this.submit.emit({
-      title: this.title,
+      group: this.group,
       description: this.description,
       attachments: this.attachments(),
     });

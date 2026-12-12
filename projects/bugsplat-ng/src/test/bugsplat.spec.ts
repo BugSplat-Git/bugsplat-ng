@@ -57,6 +57,15 @@ describe('BugSplat', () => {
                 expect(event?.responseData.message).toContain('Bad Request');
         });
 
+        it('should pass the group and options to bugsplat-js when posting feedback', async () => {
+                const options = { description: 'The save button is hidden behind the toolbar' };
+                bugsplatJs.postFeedback.and.resolveWith({ response: {} } as unknown as BugSplatResponse);
+
+                await bugsplat.postFeedback('UX (Menus)', options);
+
+                expect(bugsplatJs.postFeedback).toHaveBeenCalledWith('UX (Menus)', options);
+        });
+
         it('should call setDefaultAppKey when key is set', () => {
                 const key = '🔑';
 

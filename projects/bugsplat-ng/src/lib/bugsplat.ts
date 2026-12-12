@@ -102,11 +102,11 @@ export class BugSplat {
     this.bugSplatPostEventSubject.next(event);
   }
 
-  async postFeedback(title: string, options: BugSplatOptions = {}): Promise<void> {
+  async postFeedback(group: string, options: BugSplatOptions = {}): Promise<void> {
     this.logger.info('Feedback submitted to BugSplat');
-    this.logger.info('BugSplat Feedback title:', title);
+    this.logger.info('BugSplat Feedback group:', group);
 
-    const result = await this.bugsplatJs.postFeedback(title, options);
+    const result = await this.bugsplatJs.postFeedback(group, options);
     if (result.error) {
       const errorResponseData = BugSplatResponseData.createFromError(result.error);
       const errorEvent = new BugSplatPostEvent(BugSplatPostEventType.error, errorResponseData);
