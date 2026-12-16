@@ -1,3 +1,10 @@
+# [22.1.0](https://github.com/BugSplat-Git/bugsplat-ng/compare/v22.0.0...v22.1.0) (2026-12-16)
+
+
+### Features
+
+* rename the postFeedback title parameter to group ([#137](https://github.com/BugSplat-Git/bugsplat-ng/issues/137)) ([8473d75](https://github.com/BugSplat-Git/bugsplat-ng/commit/8473d75721a2ab857bcc513d5297847c5cb26cef))
+
 # [22.0.0](https://github.com/BugSplat-Git/bugsplat-ng/compare/v21.0.0...v22.0.0) (2026-11-14)
 
 
