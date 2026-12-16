@@ -161,7 +161,7 @@ BugSplat.user: string; // The name or id of your user
 BugSplat.files: Array<file>; // A list of files to be uploaded at post time
 BugSplat.getObservable(): Observable<BugSplatPostEvent>; // Observable that emits BugSplat crash post events results in your components.
 async BugSplat.post(error): Promise<void>; // Post an Error object to BugSplat manually from within a try/catch
-async BugSplat.postFeedback(title, options?): Promise<void>; // Post user feedback to BugSplat with a title and optional options (description, attachments, etc.)
+async BugSplat.postFeedback(group, options?): Promise<void>; // Post user feedback to BugSplat under a group such as "Bug" or "Idea", with optional options (description, attachments, etc.)
 ```
 
 In either `bootstrapApplication` or `NgModule`, add a provider for your new `ErrorHandler`:
@@ -212,7 +212,7 @@ bootstrapApplication(AppComponent, {
 
 ## 💬 User Feedback
 
-BugSplat supports collecting user feedback from your Angular application via `BugSplat.postFeedback`. This allows your users to submit feedback with a title, description, and optional file attachments directly to your BugSplat dashboard.
+BugSplat supports collecting user feedback from your Angular application via `BugSplat.postFeedback`. This allows your users to submit feedback with a group, description, and optional file attachments directly to your BugSplat dashboard. The group is the category the report is filed under, such as `Bug`, `Friction`, `Configuration` or `Idea`, or a narrower one such as `UX (Menus)`. The specifics of one report go in the description.
 
 First, create a feedback dialog component that collects user input:
 
@@ -223,7 +223,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 export interface FeedbackData {
-  title: string;
+  group: string;
   description: string;
   attachments: File[];
 }
@@ -236,13 +236,13 @@ export interface FeedbackData {
     <div class="overlay">
       <div class="dialog">
         <h2>Send Feedback</h2>
-        <label for="title">Title</label>
-        <input id="title" type="text" [(ngModel)]="title" placeholder="Summarize your feedback" />
+        <label for="group">Group</label>
+        <input id="group" type="text" [(ngModel)]="group" placeholder="e.g. Bug, Friction or UX (Menus)" />
         <label for="description">Description</label>
         <textarea id="description" [(ngModel)]="description" rows="4" placeholder="Tell us more..."></textarea>
         <label>Attachment (optional)</label>
         <input type="file" (change)="onFileSelected($event)" />
-        <button [disabled]="!title.trim()" (click)="onSubmit()">Submit</button>
+        <button [disabled]="!group.trim()" (click)="onSubmit()">Submit</button>
         <button (click)="close.emit()">Cancel</button>
       </div>
     </div>
@@ -252,7 +252,7 @@ export class FeedbackDialogComponent {
   close = output<void>();
   submit = output<FeedbackData>();
 
-  title = '';
+  group = '';
   description = '';
   attachments = signal<File[]>([]);
 
@@ -265,7 +265,7 @@ export class FeedbackDialogComponent {
 
   onSubmit(): void {
     this.submit.emit({
-      title: this.title,
+      group: this.group,
       description: this.description,
       attachments: this.attachments(),
     });
@@ -307,7 +307,7 @@ export class AppComponent {
       filename: file.name,
       data: file,
     }));
-    await this.bugsplat.postFeedback(data.title, {
+    await this.bugsplat.postFeedback(data.group, {
       description: data.description,
       attachments,
     });
