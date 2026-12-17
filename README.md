@@ -17,7 +17,7 @@ BugSplat supports the collection of errors in Angular applications. The @bugspla
 
 * [Sign up](https://app.bugsplat.com/v2/sign-up) for BugSplat
 * Complete the [welcome](https://app.bugsplat.com/v2/welcome) workflow and take note of your BugSplat database
-* Check out the [live demo](https://bugsplat-git.github.io/my-angular-crasher/) of BugSplat's Angular error reporting
+* Check out the [live demo](https://bugsplat-git.github.io/bugsplat-ng/) of BugSplat's Angular error reporting
 
 ## 🧑‍🏫 Sample
 
