@@ -37,11 +37,25 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: npx semantic-release
-      - name: Deploy 🚀
-        uses: JamesIves/github-pages-deploy-action@v4.2.5
+      # The demo is deployed by the demo job below, so a problem with it can't
+      # block a publish or make a run that published look like it failed.
+      - name: Upload Demo 📦
+        continue-on-error: true
+        uses: actions/upload-pages-artifact@v5
         with:
-          repository-name: BugSplat-Git/bugsplat-git.github.io
-          branch: gh-pages
-          folder: dist/my-angular-crasher/browser
-          target-folder: my-angular-crasher
-          token: ${{ secrets.GH_TOKEN }}
+          path: dist/my-angular-crasher/browser
+  demo:
+    needs: cd
+    concurrency: demo-${{ github.ref }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      pages: write # deploy to this repo's GitHub Pages site
+      id-token: write # deploy-pages verifies the deployment with OIDC
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy 🚀
+        id: deployment
+        uses: actions/deploy-pages@v5

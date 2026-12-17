@@ -7,7 +7,7 @@
     "prestart": "npm run build:lib && npm run build",
     "start": "http-server ./dist/my-angular-crasher/browser",
     "build": "ng build my-angular-crasher --configuration=development",
-    "build:app": "ng build my-angular-crasher --configuration=production --base-href=/my-angular-crasher/",
+    "build:app": "ng build my-angular-crasher --configuration=production --base-href=/bugsplat-ng/",
     "build:ci": "npm run build:lib && npm run build:app",
     "build:lib": "ng build bugsplat-ng --configuration=production",
     "postbuild": "npm run symbols",
